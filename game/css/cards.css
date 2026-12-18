@@ -1,0 +1,196 @@
+/* Cards: sized in em so one design serves the hand (16px), the skies (11.5px) and string tricks (6.4px). */
+.card {
+  position: relative;
+  width: 8em;
+  height: 11.25em;
+  font-size: 16px;
+  perspective: 60em;
+  user-select: none;
+  flex: none;
+}
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(.3, 1.4, .5, 1);
+}
+.card.down .card-inner { transform: rotateY(180deg); }
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.6em;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: visible;
+}
+.face.back { transform: rotateY(180deg); overflow: hidden; box-shadow: 0 0.3em 0.8em rgba(0,0,0,.45); border: 0.15em solid #2a0d1f; }
+.back-only .face.back { transform: none; }
+.face.back img { width: 100%; height: 100%; display: block; }
+
+.front {
+  background: linear-gradient(170deg, #fffaf0 0%, var(--suit-light) 70%, var(--suit) 140%);
+  border: 0.26em solid var(--suit);
+  box-shadow: 0 0.35em 0.9em rgba(0,0,0,.5), inset 0 0 0 0.12em rgba(255,255,255,.7);
+}
+.cost {
+  position: absolute;
+  top: -0.45em;
+  left: -0.45em;
+  width: 2.3em;
+  height: 2.3em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #bfe2ff 60%, #6fb2ea);
+  border: 0.17em solid #16324f;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  box-shadow: 0 0.15em 0.3em rgba(0,0,0,.4);
+}
+.cost span { font: 900 1.45em/1 'Trebuchet MS', 'Segoe UI', sans-serif; color: #12304d; }
+.suit-mark {
+  position: absolute;
+  top: 0.15em;
+  right: 0.2em;
+  z-index: 3;
+  filter: drop-shadow(0 0.08em 0.12em rgba(0,0,0,.45));
+}
+.suit-mark svg { width: 1.9em; height: 1.9em; display: block; }
+.art-window {
+  position: absolute;
+  top: 17%;
+  left: 0.4em;
+  right: 0.4em;
+  height: 44%;
+  border-radius: 0.4em;
+  overflow: hidden;
+  border: 0.13em solid var(--suit-dark);
+  background: #fff;
+}
+.art-window img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.name {
+  position: absolute;
+  top: 62.5%;
+  left: 0.2em;
+  right: 0.2em;
+  text-align: center;
+  font: 800 0.82em/1.05 'Trebuchet MS', 'Segoe UI', sans-serif;
+  color: #1f1a17;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ability {
+  position: absolute;
+  top: 71%;
+  left: 0.35em;
+  right: 2.3em;
+  font: 600 0.52em/1.2 'Segoe UI', sans-serif;
+  color: #3a312b;
+}
+.ability b {
+  display: inline-block;
+  background: var(--suit-dark);
+  color: #fff;
+  border-radius: 0.6em;
+  padding: 0.05em 0.6em;
+  margin-bottom: 0.2em;
+  font-size: 1.15em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ability i { display: block; font-style: normal; }
+.ability.plain b { background: rgba(0,0,0,.18); color: #3a312b; }
+.power {
+  position: absolute;
+  right: -0.5em;
+  bottom: -0.5em;
+  width: 2.75em;
+  height: 2.75em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--suit), var(--suit-dark) 75%);
+  border: 0.2em solid #fff;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  box-shadow: 0 0.2em 0.4em rgba(0,0,0,.5);
+}
+.power span { font: 900 1.75em/1 'Trebuchet MS', 'Segoe UI', sans-serif; color: #fff; text-shadow: 0 0.06em 0 rgba(0,0,0,.5); }
+.trick-badge span { font-size: 1.3em; }
+.scar {
+  display: none;
+  position: absolute;
+  left: 0.3em;
+  bottom: 0.3em;
+  font-size: 1.1em;
+  color: #c0392b;
+}
+.card.scarred .scar { display: block; }
+.card.scarred .front { border-style: dashed; }
+
+/* in the skies: smaller, ability words only */
+.lane .card { font-size: 11.5px; }
+.lane .ability i { display: none; }
+.lane .ability { top: 72%; }
+.lane .tricks .card { font-size: 6.4px; }
+.lane .tricks .card .ability, .lane .tricks .card .name { display: none; }
+.foe-hand .card { position: absolute; font-size: 9px; }
+
+/* hand states */
+.hand .card {
+  position: absolute;
+  cursor: pointer;
+  transition: translate 0.18s ease, filter 0.2s;
+  transform-origin: 50% 120%;
+}
+.hand .card:hover { translate: 0 -22px; z-index: 40 !important; }
+.hand .card.selected { translate: 0 -52px; z-index: 50 !important; }
+.hand .card.selected .front { box-shadow: 0 0 0 0.2em #fff6b0, 0 0 1.6em 0.4em rgba(255, 220, 110, .85); }
+.hand .card.unaffordable .front { filter: saturate(.55) brightness(.82); }
+.hand .card.unaffordable .cost { background: radial-gradient(circle at 35% 30%, #fff, #ffc2b8 60%, #e0473a); }
+.hand .card::after {
+  content: attr(data-key);
+  position: absolute;
+  top: -1.55em;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 800 0.75em/1 'Segoe UI', sans-serif;
+  color: #fff;
+  background: rgba(10, 14, 30, .75);
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 0.4em;
+  padding: 0.2em 0.5em;
+}
+.hand .card.dragging { z-index: 100 !important; transition: none; pointer-events: none; }
+.lane .card.undoable { cursor: pointer; }
+.lane .card.undoable .front { box-shadow: 0 0 0 0.2em rgba(130, 255, 200, .8), 0 0.35em 0.9em rgba(0,0,0,.5); }
+.lane .card.fresh .front::before {
+  content: 'NEW';
+  position: absolute;
+  bottom: -0.9em;
+  left: 0.4em;
+  font: 800 0.6em/1 'Segoe UI', sans-serif;
+  background: #12304d;
+  color: #bfe2ff;
+  padding: 0.25em 0.5em;
+  border-radius: 0.5em;
+  z-index: 4;
+}
+
+/* standalone cards on menus */
+.showcase-card, .killer-kite { font-size: 15px; }
+.reward-card { font-size: 19px; }
+.reward-card { cursor: pointer; transition: translate .2s; }
+.reward-card:hover { translate: 0 -14px; }
+.pick-key {
+  position: absolute;
+  top: -1.9em;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 800 14px/1 'Segoe UI', sans-serif;
+  color: #fff;
+  background: rgba(0,0,0,.6);
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 6px;
+  padding: 4px 9px;
+}
