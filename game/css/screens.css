@@ -176,3 +176,10 @@ body.shot .win-rays { animation: none; }
 .hero-kite.fallen { left: 90px; top: 430px; transform: rotate(128deg); filter: grayscale(.85) brightness(.6); }
 .hero-kite.fallen::after { content: ''; position: absolute; left: 50%; top: -260px; width: 2px; height: 250px; background: linear-gradient(transparent, rgba(220,220,230,.7)); transform: rotate(-128deg) translateY(-40px); transform-origin: bottom; }
 body.shot .hero-kite.soar { animation: none; }
+.final-lives { margin-top: 14px; display: grid; gap: 6px; }
+.final-life { display: grid; grid-template-columns: 130px 1fr 56px; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; }
+.final-life span { color: #e8dcc4; }
+.final-life i { height: 14px; border-radius: 7px; background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.35); overflow: hidden; }
+.final-life em { display: block; height: 100%; background: linear-gradient(#ff7b6b, #c0392b); }
+.final-life.mine em { background: linear-gradient(#6ee7a8, #1f9d61); }
+.final-life b { text-align: right; }

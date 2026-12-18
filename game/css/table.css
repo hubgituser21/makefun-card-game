@@ -253,3 +253,11 @@ button { font-family: inherit; }
 }
 .toast.show { animation: toast 2s ease forwards; }
 @keyframes toast { 0% { opacity: 0; transform: translate(-50%, 10px); } 12%, 80% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
+
+/* a won sky in the battle frame: the cut kites tumble out of it */
+.card.tumbling { z-index: 70; filter: grayscale(.35) brightness(.95) drop-shadow(0 6px 8px rgba(0,0,0,.5)); }
+.card.tumble-a { transform: translate(-6px, 12px) rotate(-26deg) scale(.92); }
+.card.tumble-b { transform: translate(14px, 30px) rotate(38deg) scale(.86); }
+.slot.snapped { border-color: rgba(255, 110, 90, .55); }
+.lane.danger { border-color: #e0473a; box-shadow: 0 0 22px rgba(224, 71, 58, .6) inset; }
+.lane-banner.low { top: 62%; z-index: 60; }

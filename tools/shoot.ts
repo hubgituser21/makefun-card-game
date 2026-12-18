@@ -27,7 +27,7 @@ const opt = (name: string, fallback: string) => {
 const outDir = opt('--out', 'screenshots');
 const base = opt('--base', 'http://localhost:8080/');
 const quality = Number(opt('--quality', '86'));
-const shots: [string, string][] = args.length ? args.map((a) => a.split('=', 2) as [string, string]) : SHOTS;
+const shots: [string, string][] = args.length ? args.map((a) => [a.slice(0, a.indexOf('=')), a.slice(a.indexOf('=') + 1)] as [string, string]) : SHOTS;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 

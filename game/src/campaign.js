@@ -9,7 +9,7 @@ export const RIVALS = [
     name: 'Pak Danu',
     title: 'The Old Fisherman',
     style: 'patient',
-    life: 18,
+    life: 16,
     palette: { skin: '#b97a4e', hat: '#d9c38a', cloth: '#2f86d6' },
     deck: ['drizzle-fish', 'drizzle-fish', 'monsoon-ray', 'monsoon-ray', 'cloud-carp', 'cloud-carp', 'rainbow-serpent',
       'sprout-box', 'sprout-box', 'weaver-octagon', 'weaver-octagon', 'ricefield-crane', 'jungle-crown',

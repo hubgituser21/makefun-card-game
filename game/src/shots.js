@@ -6,7 +6,8 @@ import { makeCard } from './cards.js';
 import { RIVALS, createCampaign } from './campaign.js';
 import { STARTER_DECK } from './deck.js';
 import { describeIntent } from './opponent-ai.js';
-import { setInstant } from './animations.js';
+import { setInstant, laneBanner, floatText } from './animations.js';
+import { cardElement } from './card-view.js';
 import { renderTable } from './render-table.js';
 import { showVictory, showDefeat, closeScreen } from './screens.js';
 import { paintBackdrop } from './sky-backdrop.js';
@@ -71,13 +72,44 @@ function finishedMatch(api, rival, winner) {
   return state;
 }
 
+/**
+ * The moment after FLY!: the rival's face-down cards have flipped, the Ricefield Sky is won,
+ * its two enemy kites tumble with cut strings and the damage flies at the rival's life.
+ */
+function battleMoment(api, state, intent) {
+  const { game, table } = api;
+  for (const lane of state.lanes) for (const c of [...lane.foe.kites, ...lane.foe.tricks]) c.hidden = false;
+  state.sides.foe.life = 8;
+  state.sides.player.cut = 6;
+  state.sides.player.dealt = 14;
+  state.log.unshift('R5 Sawah: You win 13-9 (3 dmg, cut 2)');
+  state.playedThisRound = [];
+  for (const k of state.lanes[1].player.kites) k.fresh = false;
+  game.ui = { selected: null, intent, busy: true, reveal: true };
+  renderTable(table, state, game.ui);
+
+  const lane = table.querySelector('.lane[data-lane="0"]');
+  lane.classList.add('judging');
+  laneBanner(lane, 'CUT!<small>3 damage &middot; Monsoon + Formation + Edge</small>', 'won low');
+  const falling = state.lanes[0].foe.kites.map((k) => cardElement(k));
+  falling[0]?.classList.add('tumbling', 'tumble-a');
+  falling[1]?.classList.add('tumbling', 'tumble-b');
+  lane.querySelectorAll('.foe-row .slot').forEach((s) => s.classList.add('snapped'));
+
+  const stageBox = document.getElementById('stage').getBoundingClientRect();
+  const k = stageBox.width / 1280;
+  const bar = table.querySelector('.foe-who .life-bar').getBoundingClientRect();
+  floatText(table.querySelector('.fx-layer'), (bar.left - stageBox.left + bar.width + 34) / k, (bar.top - stageBox.top - 6) / k, '-3', 'dmg-foe');
+  table.querySelector('.lane[data-lane="1"]').classList.add('danger');
+}
+
 export function runShot(name, api) {
   setInstant(true);
   document.body.classList.add('shot');
   const { game, table, overlay, backdrop } = api;
   if (name === 'title') {
     api.toTitle();
-  } else if (name === 'table') {
+  } else if (name === 'table' || name === 'plan') {
     const rival = RIVALS[2];
     closeScreen(overlay);
     table.classList.remove('hidden');
@@ -88,8 +120,13 @@ export function runShot(name, api) {
       { laneIdx: 1, card: state.lanes[1].foe.kites[1] },
       { laneIdx: 1, card: state.lanes[1].foe.tricks[0] },
     ];
-    game.ui = { selected: state.sides.player.hand[1].uid, intent: describeIntent(state, foePlays, rival), busy: false, reveal: false };
-    renderTable(table, state, game.ui);
+    const intent = describeIntent(state, foePlays, rival);
+    if (name === 'plan') {
+      game.ui = { selected: state.sides.player.hand[1].uid, intent, busy: false, reveal: false };
+      renderTable(table, state, game.ui);
+    } else {
+      battleMoment(api, state, { ...intent, cards: 0 });
+    }
   } else if (name === 'win') {
     const campaign = createCampaign();
     campaign.stage = 1;

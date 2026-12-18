@@ -3,16 +3,16 @@
 // `art` tells card-art.js which kite to paint: its frame shape, its pattern and its tail.
 
 export const ABILITIES = {
-  rush: { name: 'Rush', text: '+2 power the round it is flown.' },
+  rush: { name: 'Rush', text: '+2 power on the round it flies.' },
   draw: { name: 'Scout', text: 'When flown, draw a card.' },
-  anchor: { name: 'Anchor', text: '+2 power while a friendly kite shares its sky.' },
-  sturdy: { name: 'Sturdy', text: 'Survives a lost sky once.' },
+  anchor: { name: 'Anchor', text: '+2 with a friend in its sky.' },
+  sturdy: { name: 'Sturdy', text: 'Survives one lost sky.' },
   breeze: { name: 'Breeze', text: 'When flown, +1 wind next round.' },
   sharp: { name: 'Sharp', text: 'Wins deal +1 damage.' },
-  glass: { name: 'Glass String', text: 'Your side of this sky +2 power. Win it: +2 damage.' },
-  tug: { name: 'Tug & Release', text: 'Your kites here +1 power and cannot be cut this round.' },
-  gust: { name: 'Sudden Gust', text: 'Enemy kites here -2 power this round.' },
-  reel: { name: 'Reel In', text: 'Return your kites here to your hand. Draw a card.' },
+  glass: { name: 'Glass String', text: '+2 power here. A win deals +2.' },
+  tug: { name: 'Tug & Release', text: 'Your kites here +1, cannot be cut.' },
+  gust: { name: 'Sudden Gust', text: 'Enemy kites here -2 power.' },
+  reel: { name: 'Reel In', text: 'Kites here return to hand. Draw 1.' },
 };
 
 const K = (id, name, suit, cost, power, ability, art) => ({ id, name, suit, cost, power, ability, type: 'kite', art });

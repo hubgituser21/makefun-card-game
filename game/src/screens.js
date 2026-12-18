@@ -87,6 +87,15 @@ function statsHTML(state) {
     <div><b>${Math.max(0, me.life)}</b><span>Life left</span></div></div>`;
 }
 
+/** Both life totals at the end of the duel, as two bars. */
+function finalLives(state) {
+  const row = (name, side, cls) => {
+    const pct = Math.max(0, Math.min(100, (100 * side.life) / side.maxLife));
+    return `<div class="final-life ${cls}"><span>${name}</span><i><em style="width:${pct}%"></em></i><b>${Math.max(0, side.life)}/${side.maxLife}</b></div>`;
+  };
+  return `<div class="final-lives">${row('You', state.sides.player, 'mine')}${row(state.foeDef.name, state.sides.foe, 'theirs')}</div>`;
+}
+
 export function showVictory(overlay, state, { choices, onPick, onTitle, champion = false, frozen = null }) {
   const rival = state.foeDef;
   const el = screen(overlay, 'win-screen', `
@@ -132,7 +141,7 @@ export function showDefeat(overlay, state, { onRetry, onTitle, killer }) {
     </div>
     ${statsHTML(state)}
     <div class="killer"><div class="killer-label">The kite that cut you</div><div class="killer-card"></div>
-      <div class="tip"><b>Tip</b> ${rival.intro} Read the intent bubble, then answer with the suit that beats it on the wheel.</div></div>
+      <div class="tip"><b>Tip</b> ${rival.intro} Read the intent bubble, then answer with the suit that beats it on the wheel.${finalLives(state)}</div></div>
     <div class="menu"></div>`);
   if (killer) el.querySelector('.killer-card').appendChild(staticCard(makeCard(killer), 'killer-kite'));
   const rain = el.querySelector('.rain');
