@@ -39,7 +39,15 @@ button { font-family: inherit; }
 .life-num small { font-size: 12px; opacity: .75; margin-left: 2px; }
 @keyframes pulse { from { filter: brightness(1); } to { filter: brightness(1.5); } }
 
-.foe-hand { position: absolute; left: 470px; top: -40px; width: 300px; height: 110px; }
+.foe-hand { position: absolute; left: 412px; top: 12px; width: 300px; height: 96px; }
+.foe-count {
+  position: absolute; left: 522px; top: 86px; z-index: 5;
+  padding: 2px 10px; border-radius: 10px;
+  background: rgba(20, 10, 30, .82); border: 2px solid #ff9a8a;
+  font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: #ffd9d2;
+  white-space: nowrap;
+}
+.foe-count b { font-size: 14px; color: #fff; margin-right: 3px; }
 .intent {
   position: absolute;
   left: 790px;
@@ -226,6 +234,9 @@ button { font-family: inherit; }
 .fly-btn small { font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
 .fly-btn:active { transform: translateY(4px); box-shadow: 0 4px 0 #9a4f0b; }
 .fly-btn:disabled { filter: grayscale(.8) brightness(.7); cursor: default; }
+.fly-btn.launched:disabled { filter: none; cursor: default; transform: translateY(3px);
+  background: linear-gradient(#ffe48a, #f59a2a);
+  box-shadow: 0 5px 0 #9a4f0b, 0 0 34px rgba(255, 214, 110, .9); }
 .fly-btn.ready { animation: ready 1s infinite alternate; }
 @keyframes ready { from { box-shadow: 0 8px 0 #9a4f0b, 0 0 0 rgba(255, 220, 120, 0); } to { box-shadow: 0 8px 0 #9a4f0b, 0 0 30px rgba(255, 220, 120, .95); } }
 .fly-help { margin-top: 18px; font-size: 12px; line-height: 1.45; color: #e8dcc4; }
@@ -260,4 +271,5 @@ button { font-family: inherit; }
 .card.tumble-b { transform: translate(14px, 30px) rotate(38deg) scale(.86); }
 .slot.snapped { border-color: rgba(255, 110, 90, .55); }
 .lane.danger { border-color: #e0473a; box-shadow: 0 0 22px rgba(224, 71, 58, .6) inset; }
-.lane-banner.low { top: 62%; z-index: 60; }
+.lane-banner.docked { top: auto; bottom: -24px; transform: translate(-50%, 0) rotate(-3deg); font-size: 24px; padding: 5px 14px; border-width: 2px; }
+.lane-banner.docked small { font-size: 10px; margin-top: 2px; }

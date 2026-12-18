@@ -16,7 +16,7 @@ export function buildTable(root) {
       <div class="who foe-who"><div class="portrait-slot"></div>
         <div class="who-text"><div class="who-name"></div><div class="who-title"></div>
           <div class="life-bar"><div class="life-fill"></div><span class="life-num"></span></div></div></div>
-      <div class="foe-hand"></div>
+      <div class="foe-hand"></div><div class="foe-count"></div>
       <div class="intent"></div>
     </div>
     <div class="side-panel left-panel">
@@ -186,9 +186,9 @@ function renderFoeHand(el, state) {
   for (let i = 0; i < n; i++) {
     const b = backElement(`foe-back-${i}`);
     const off = i - (n - 1) / 2;
-    b.style.left = `${150 + off * 46 - 36}px`;
-    b.style.rotate = `${-off * 5}deg`;
-    b.style.top = `${-Math.abs(off) * 3}px`;
+    b.style.left = `${150 + off * 40 - 32}px`;
+    b.style.rotate = `${off * 7}deg`;
+    b.style.top = `${Math.abs(off) * 4}px`;
     backs.push(b);
   }
   for (const c of [...el.children]) if (!backs.includes(c)) c.remove();
@@ -215,6 +215,8 @@ export function renderTable(root, state, ui) {
   $('.wind-orbs', root).innerHTML = `<span class="wind-label">WIND</span>${orbs.join('')}<b>${me.wind}</b>`;
 
   renderFoeHand($('.foe-hand', root), state);
+  const n = foe.hand.length;
+  $('.foe-count', root).innerHTML = `<b>${n}</b>card${n === 1 ? '' : 's'} in hand`;
   renderIntent($('.intent', root), state, ui);
 
   const m = SUITS[state.monsoon];
@@ -244,6 +246,7 @@ export function renderTable(root, state, ui) {
   renderHand($('.hand', root), state, ui);
   const fly = $('.fly-btn', root);
   fly.disabled = state.phase !== 'plan' || ui.busy;
+  fly.classList.toggle('launched', state.phase === 'plan' && !!ui.busy);
   fly.classList.toggle('ready', state.phase === 'plan' && !ui.busy && (me.wind === 0 || !me.hand.some((c) => c.cost <= me.wind)));
 }
 

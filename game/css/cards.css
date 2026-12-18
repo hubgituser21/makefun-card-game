@@ -26,6 +26,7 @@
 }
 .face.back { transform: rotateY(180deg); overflow: hidden; box-shadow: 0 0.3em 0.8em rgba(0,0,0,.45); border: 0.15em solid #2a0d1f; }
 .back-only .face.back { transform: none; }
+.card.back-only .card-inner { transform: none; }
 .face.back img { width: 100%; height: 100%; display: block; }
 
 .front {
@@ -134,7 +135,7 @@
 .lane .ability { top: 72%; }
 .lane .tricks .card { font-size: 6.4px; }
 .lane .tricks .card .ability, .lane .tricks .card .name { display: none; }
-.foe-hand .card { position: absolute; font-size: 9px; }
+.foe-hand .card { position: absolute; font-size: 7px; }
 
 /* hand states */
 .hand .card {

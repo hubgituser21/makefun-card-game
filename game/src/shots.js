@@ -90,7 +90,7 @@ function battleMoment(api, state, intent) {
 
   const lane = table.querySelector('.lane[data-lane="0"]');
   lane.classList.add('judging');
-  laneBanner(lane, 'CUT!<small>3 damage &middot; Monsoon + Formation + Edge</small>', 'won low');
+  laneBanner(lane, 'CUT!<small>3 damage &middot; Monsoon + Formation + Edge</small>', 'won docked');
   const falling = state.lanes[0].foe.kites.map((k) => cardElement(k));
   falling[0]?.classList.add('tumbling', 'tumble-a');
   falling[1]?.classList.add('tumbling', 'tumble-b');
